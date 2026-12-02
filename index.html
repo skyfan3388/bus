@@ -660,7 +660,7 @@ button:focus-visible{
         aria-pressed="true"
         onclick="setGroupOrder('SO-UK')"
       >
-        蘇屋邨方向
+        九龍灣
       </button>
 
       <button
@@ -670,28 +670,29 @@ button:focus-visible{
         aria-pressed="false"
         onclick="setGroupOrder('YI-FUNG')"
       >
-        怡峰苑方向
+        葵盛
       </button>
     </div>
   </div>
 
+  <!-- 只更改顯示名稱，內部組別 ID 及巴士資料暫時保留 -->
   <section class="route-group">
     <h2 class="section-title">
       <span class="section-code">01</span>
-      返工路線・蘇屋邨方向
+      返工路線・九龍灣
     </h2>
     <div class="bus-list" id="busList-SO-UK">
-      <div class="message">正在讀取返工巴士資訊...</div>
+      <div class="message">正在讀取九龍灣返工巴士資訊...</div>
     </div>
   </section>
 
   <section class="route-group">
     <h2 class="section-title">
       <span class="section-code">02</span>
-      返工路線・怡峰苑方向
+      返工路線・葵盛
     </h2>
     <div class="bus-list" id="busList-YI-FUNG">
-      <div class="message">正在讀取返工巴士資訊...</div>
+      <div class="message">正在讀取葵盛返工巴士資訊...</div>
     </div>
   </section>
 </main>
@@ -707,10 +708,19 @@ const WEATHER_PLACE = "香港天文台";
 const HKO_WEATHER_API =
   "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc";
 
+/*
+  今次只更新組別名稱：
+  SO-UK   → 九龍灣
+  YI-FUNG → 葵盛
+
+  內部 ID 保留不變。
+  以下巴士路線、目的地、站點及供應商資料全部沿用原有設定，
+  待之後再修改。
+*/
 const ROUTE_GROUPS = [
   {
     id:"SO-UK",
-    title:"返工路線・蘇屋邨方向",
+    title:"返工路線・九龍灣",
     routes:[
       {
         company:"kmb",
@@ -804,7 +814,7 @@ const ROUTE_GROUPS = [
   },
   {
     id:"YI-FUNG",
-    title:"返工路線・怡峰苑方向",
+    title:"返工路線・葵盛",
     routes:[
       {
         company:"kmb",
@@ -878,11 +888,11 @@ function getRouteKey(route){
   return `${route.route}_${route.dest}`;
 }
 
-function getSelectionKey(groupId, route){
+function getSelectionKey(groupId,route){
   return `${groupId}_${getRouteKey(route)}`;
 }
 
-function getEtaKey(route, stop){
+function getEtaKey(route,stop){
   return `${route.route}_${route.dest}_${stop.stopNameText}`;
 }
 
@@ -929,7 +939,6 @@ function normalizeRoutes(routes){
 }
 
 function updateTopInfo(){
-  const now = new Date();
   document.getElementById("dateText").textContent =
     new Intl.DateTimeFormat("zh-HK",{
       timeZone:"Asia/Hong_Kong",
@@ -937,11 +946,12 @@ function updateTopInfo(){
       month:"2-digit",
       day:"2-digit",
       weekday:"short"
-    }).format(now);
+    }).format(new Date());
 }
 
 function formatShortTime(value){
   if(!value) return "";
+
   const date = new Date(value);
   if(Number.isNaN(date.getTime())) return "";
 
@@ -993,6 +1003,7 @@ function getWeatherDescription(data){
   if(Array.isArray(data.icon) && data.icon.length){
     return getWeatherTextFromHkoIcon(Number(data.icon[0]));
   }
+
   return "天氣資訊";
 }
 
@@ -1064,7 +1075,6 @@ function getMinutes(time){
   if(!time) return "--";
 
   const timestamp = new Date(time).getTime();
-
   if(Number.isNaN(timestamp)) return "--";
 
   return Math.max(0,Math.floor((timestamp - Date.now()) / 60000));
@@ -1073,6 +1083,7 @@ function getMinutes(time){
 function getEtaText(minutes){
   if(minutes === "--") return "--";
   if(minutes === 0) return "即將到站";
+
   return `${String(minutes).padStart(2,"0")} 分鐘`;
 }
 
@@ -1099,12 +1110,14 @@ function getWorkStatus(minutes){
 function companyLogo(company){
   if(company === "kmb") return "icon/kmb_logo.png";
   if(company === "ctb") return "icon/citybus_logo.png";
+
   return "";
 }
 
 function companyAlt(company){
   if(company === "kmb") return "九巴";
   if(company === "ctb") return "城巴";
+
   return company || "巴士公司";
 }
 
@@ -1132,10 +1145,7 @@ function selectStop(selectionKey,index){
 function renderGroup(group){
   const list = document.getElementById(`busList-${group.id}`);
 
-  /*
-    更新前保留焦點及站點橫向捲動位置，
-    避免自動更新令使用者失去目前操作位置。
-  */
+  /* 保留焦點及站點橫向捲動位置 */
   const focused = document.activeElement;
   const focusKey = list.contains(focused)
     ? focused.dataset.focusKey
@@ -1186,7 +1196,8 @@ function renderGroup(group){
 
     const card = document.createElement("article");
     card.className = "bus-card";
-    card.setAttribute("aria-label",
+    card.setAttribute(
+      "aria-label",
       `${route.route} 往${route.dest}，${stop.stopNameText}`
     );
 
@@ -1202,7 +1213,11 @@ function renderGroup(group){
         </div>
 
         <div class="stop-caption">返工上車站</div>
-        <div class="stop-tabs" role="group" aria-label="選擇返工上車站"></div>
+        <div
+          class="stop-tabs"
+          role="group"
+          aria-label="選擇返工上車站"
+        ></div>
       </div>
 
       <div class="eta-box">
@@ -1231,9 +1246,13 @@ function renderGroup(group){
     route.stops.forEach((routeStop,index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `stop-tab${index === selectedIndex ? " active" : ""}`;
+      button.className =
+        `stop-tab${index === selectedIndex ? " active" : ""}`;
       button.textContent = routeStop.stopNameText;
-      button.setAttribute("aria-pressed",String(index === selectedIndex));
+      button.setAttribute(
+        "aria-pressed",
+        String(index === selectedIndex)
+      );
       button.dataset.focusKey = `${selectionKey}_${index}`;
       button.addEventListener("click",() => {
         selectStop(selectionKey,index);
@@ -1314,10 +1333,7 @@ async function fetchEtaFromProvider(route,dest,provider){
 
         const time = new Date(item.eta).getTime();
 
-        /*
-          容許一分鐘內的過期預報顯示「即將到站」，
-          避免明顯過期班次長時間留在畫面。
-        */
+        /* 容許一分鐘內的過期預報顯示「即將到站」 */
         return Number.isFinite(time) && time >= now - 60000;
       })
       .map(item => ({
@@ -1353,10 +1369,7 @@ async function fetchETA(){
     let successfulProviders = 0;
     let totalProviders = 0;
 
-    /*
-      分批並行讀取，避免逐一等候所有路線，
-      同時限制同時間的路線請求數量。
-    */
+    /* 分批並行讀取 */
     const routes = ROUTE_GROUPS.flatMap(group => group.routes);
     const batchSize = 4;
 
@@ -1372,7 +1385,9 @@ async function fetchETA(){
         );
 
         totalProviders += results.length;
-        successfulProviders += results.filter(result => result.success).length;
+        successfulProviders += results.filter(
+          result => result.success
+        ).length;
 
         const allEtas = results.flatMap(result => result.etas);
         allEtas.sort((first,second) =>
@@ -1405,7 +1420,10 @@ async function fetchETA(){
         setBoardStatus("部分班次暫未能更新","var(--warning)");
       }
     }else{
-      setBoardStatus("未能取得班次，請稍後重試","var(--danger)");
+      setBoardStatus(
+        "未能取得班次，請稍後重試",
+        "var(--danger)"
+      );
     }
 
     render();

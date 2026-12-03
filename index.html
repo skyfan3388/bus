@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>返工巴士</title>
-
 <style>
 :root{
   --bg:#101214;
   --panel:#181c20;
-  --panel-alt:#20262b;
+  --panel-alt:#22292e;
   --border:#30383f;
   --text:#edf2f5;
   --muted:#99a6af;
@@ -21,9 +20,7 @@
   --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
 }
 
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box;}
 
 html,body{
   margin:0;
@@ -34,336 +31,252 @@ html,body{
     Arial,"Microsoft JhengHei",sans-serif;
 }
 
-button{
-  font:inherit;
-}
-
+button{font:inherit;}
 button:focus-visible{
   outline:2px solid var(--accent);
-  outline-offset:4px;
+  outline-offset:2px;
 }
 
-/* ===== 頂部 ===== */
+/* 頂部：日期、天氣及更新時間集中顯示 */
 .topbar{
-  position:sticky;
-  top:0;
-  z-index:10;
+  max-width:1040px;
+  margin:auto;
+  padding:14px 16px 10px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:20px;
-  padding:20px 24px;
-  background:var(--bg);
-  border-bottom:1px solid var(--border);
+  justify-content:space-between;
+  gap:12px;
 }
 
 .brand{
   display:flex;
   align-items:center;
-  gap:14px;
-  min-width:0;
-}
-
-.update-btn{
+  gap:9px;
   flex-shrink:0;
-  width:46px;
-  height:46px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:0;
-  border:1px solid var(--border);
-  border-radius:6px;
-  background:var(--panel);
-  color:var(--accent);
-  cursor:pointer;
-  transition:background 0.15s ease,border-color 0.15s ease;
-}
-
-.update-btn:hover{
-  background:var(--panel-alt);
-  border-color:var(--accent);
-}
-
-.update-btn:disabled{
-  opacity:0.6;
-  cursor:wait;
-}
-
-.update-icon{
-  width:23px;
-  height:23px;
-}
-
-.update-btn.loading .update-icon{
-  animation:spin 1s linear infinite;
-}
-
-.brand-text{
-  min-width:0;
 }
 
 .title{
   margin:0;
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:2px;
+  font-size:20px;
   line-height:1.2;
-}
-
-.subtitle{
-  margin-top:6px;
-  color:var(--muted);
-  font-size:12px;
   letter-spacing:1px;
 }
+
+.update-btn{
+  width:32px;
+  height:32px;
+  padding:6px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--panel);
+  color:var(--accent);
+  cursor:pointer;
+}
+
+.update-btn:hover{border-color:var(--accent);}
+.update-btn:disabled{opacity:.55;cursor:wait;}
+.update-icon{width:18px;height:18px;}
+.loading .update-icon{animation:spin 1s linear infinite;}
 
 .top-info{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
   min-width:0;
   text-align:right;
-}
-
-.date-update{
-  color:var(--text);
-  font-family:var(--mono);
-  font-size:13px;
-}
-
-.weather-line{
   color:var(--muted);
-  font-size:12px;
+  font-size:11px;
   line-height:1.6;
-  overflow-wrap:anywhere;
 }
 
-.update-time{
-  color:var(--muted);
-  font-family:var(--mono);
-  font-size:11px;
-}
-
-#lastUpdate{
-  color:var(--accent);
-}
-
-/* ===== 主版面 ===== */
-.panel{
-  max-width:1160px;
-  margin:0 auto;
-  padding:24px;
-}
-
-.board-heading{
+.top-meta{
   display:flex;
-  justify-content:space-between;
-  align-items:center;
+  justify-content:flex-end;
   flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:20px;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--border);
+  column-gap:10px;
 }
 
-.board-label{
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:2px;
+#dateText,#lastUpdate{
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
 }
 
-.board-status{
+#lastUpdate{color:var(--accent);}
+.weather-line{overflow-wrap:anywhere;}
+
+/* 工具列 */
+.panel{
+  max-width:1040px;
+  margin:auto;
+  padding:0 16px 8px;
+}
+
+.toolbar{
   display:flex;
   align-items:center;
-  gap:7px;
-  color:var(--accent);
-  font-size:11px;
-  letter-spacing:1px;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 0 11px;
+  border-top:1px solid var(--border);
 }
 
-.status-dot{
-  width:6px;
-  height:6px;
-  flex-shrink:0;
-  border-radius:50%;
-  background:currentColor;
-}
-
-/* ===== 組別排序 ===== */
 .group-order{
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:28px;
+  gap:5px;
 }
 
 .group-order-label{
+  margin-right:3px;
   color:var(--muted);
-  font-size:12px;
-}
-
-.group-order-buttons{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
+  font-size:11px;
 }
 
 .group-order-button{
-  appearance:none;
-  padding:9px 14px;
+  padding:5px 10px;
   border:1px solid var(--border);
   border-radius:4px;
   background:transparent;
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
+  line-height:1.3;
   cursor:pointer;
-  transition:background 0.15s ease,color 0.15s ease;
 }
 
-.group-order-button:hover{
-  background:var(--panel-alt);
-  color:var(--text);
-}
-
+.group-order-button:hover{background:var(--panel-alt);}
 .group-order-button.active{
   border-color:var(--accent);
   background:var(--accent-bg);
   color:var(--accent);
 }
 
-/* ===== 路線組別 ===== */
-.route-group{
-  margin-bottom:30px;
+.board-status{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:var(--accent);
+  font-size:10px;
+  text-align:right;
 }
+
+.status-dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:currentColor;
+  flex-shrink:0;
+}
+
+/* 組別 */
+.route-group{margin-bottom:16px;}
 
 .section-title{
   display:flex;
   align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:0 0 12px;
-  font-size:16px;
+  gap:7px;
+  margin:0 0 7px;
+  font-size:13px;
   font-weight:700;
-  letter-spacing:1px;
 }
 
 .section-code{
-  padding:4px 6px;
-  border:1px solid var(--border);
-  border-radius:3px;
   color:var(--muted);
   font-family:var(--mono);
-  font-size:11px;
+  font-size:10px;
   font-weight:400;
-  letter-spacing:0;
+}
+
+.section-note{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:400;
 }
 
 .bus-list{
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:5px;
 }
 
-/* ===== 巴士資訊卡 ===== */
+/* 緊湊卡片 */
 .bus-card{
   display:grid;
-  grid-template-columns:94px minmax(0,1fr) 190px;
+  grid-template-columns:64px minmax(0,1fr) 218px;
+  grid-template-areas:"route main eta";
   align-items:center;
-  gap:20px;
-  padding:20px;
+  gap:12px;
+  padding:10px 12px;
   border:1px solid var(--border);
-  border-radius:6px;
+  border-radius:5px;
   background:var(--panel);
 }
 
 .route-box{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
+  grid-area:route;
   align-self:stretch;
-  gap:8px;
-  min-height:92px;
-  padding:12px 6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-right:10px;
   border-right:1px solid var(--border);
-  color:var(--text);
-}
-
-.route-label{
-  color:var(--muted);
-  font-family:var(--mono);
-  font-size:10px;
-  font-weight:400;
-  letter-spacing:2px;
 }
 
 .route-number{
   font-family:var(--mono);
-  font-size:34px;
-  font-weight:700;
+  font-size:25px;
   line-height:1;
+  font-weight:750;
   letter-spacing:-1px;
 }
 
-.route-box.urgent-box .route-number{
-  color:var(--danger);
-}
+.urgent-box .route-number{color:var(--danger);}
 
 .bus-main{
+  grid-area:main;
   min-width:0;
 }
 
 .destination{
-  margin-bottom:10px;
-  font-size:18px;
-  font-weight:700;
-  line-height:1.5;
+  margin-bottom:5px;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.3;
   overflow-wrap:anywhere;
 }
 
 .destination-prefix{
-  margin-right:6px;
+  margin-right:5px;
   color:var(--muted);
-  font-size:13px;
+  font-size:11px;
   font-weight:400;
 }
 
-.stop-caption{
-  margin-bottom:5px;
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-/* ===== 站點切換 ===== */
+/* 站點選項，仍支援橫向捲動 */
 .stop-tabs{
   display:flex;
-  gap:7px;
+  align-items:center;
+  gap:4px;
+  min-width:0;
   max-width:100%;
   overflow-x:auto;
-  padding:3px 0 7px;
+  padding:1px 0;
   scrollbar-width:thin;
   scrollbar-color:var(--border) transparent;
 }
 
-.stop-tabs::-webkit-scrollbar{
-  height:3px;
-}
-
-.stop-tabs::-webkit-scrollbar-thumb{
-  background:var(--border);
-}
+.stop-tabs::-webkit-scrollbar{height:2px;}
+.stop-tabs::-webkit-scrollbar-thumb{background:var(--border);}
 
 .stop-tab{
   flex-shrink:0;
-  padding:7px 10px;
+  padding:4px 6px;
   border:1px solid var(--border);
   border-radius:3px;
   background:transparent;
   color:var(--muted);
-  font-size:12px;
+  font-size:11px;
+  line-height:1.25;
   white-space:nowrap;
   cursor:pointer;
 }
@@ -374,224 +287,225 @@ button:focus-visible{
 }
 
 .stop-tab.active{
-  border-color:var(--accent);
+  border-color:#36584b;
   background:var(--accent-bg);
   color:var(--accent);
 }
 
-/* ===== 到站時間 ===== */
+/* 只有一個站點時，改成純文字減少視覺負擔 */
+.single-stop{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+/* 到站資訊 */
 .eta-box{
+  grid-area:eta;
   min-width:0;
-  text-align:right;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:5px;
+}
+
+.eta-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  column-gap:7px;
+  row-gap:2px;
+  max-width:100%;
 }
 
 .eta-label{
-  margin-bottom:7px;
   color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
+  font-size:10px;
+  white-space:nowrap;
 }
 
-.next-time{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:7px;
-  color:var(--accent);
+.eta-reading{
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  white-space:nowrap;
   font-family:var(--mono);
-  font-size:30px;
-  font-weight:700;
-  line-height:1.2;
   font-variant-numeric:tabular-nums;
 }
 
-.next-time.urgent{
+.arrival-time{
+  color:var(--text);
+  font-size:16px;
+  font-weight:500;
+}
+
+.eta-separator{
+  color:#63716c;
+  font-size:12px;
+}
+
+.eta-minutes{
+  color:var(--accent);
+  font-size:19px;
+  font-weight:750;
+}
+
+.eta-unit{
+  margin-left:2px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+    Arial,"Microsoft JhengHei",sans-serif;
+  font-size:11px;
+  font-weight:400;
+}
+
+.eta-row.urgent .eta-minutes,
+.eta-row.urgent .arrival-time{
   color:var(--danger);
 }
 
-.second-time{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  flex-wrap:wrap;
-  gap:5px;
-  margin-top:8px;
+.eta-row.secondary .arrival-time,
+.eta-row.secondary .eta-minutes{
   color:var(--muted);
   font-size:12px;
-  line-height:1.6;
+  font-weight:400;
 }
 
-.company-logo{
-  display:inline-block;
-  flex-shrink:0;
-  width:29px;
-  height:19px;
-  padding:2px;
+.eta-row.secondary .eta-unit{font-size:10px;}
+.eta-row.secondary .eta-separator{font-size:10px;}
+
+.no-eta{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* 文字公司縮寫取代圖片，節省位置及免依賴圖檔 */
+.company-tag{
+  align-self:center;
+  padding:1px 3px;
+  border:1px solid var(--border);
   border-radius:2px;
-  background:#fff;
-  object-fit:contain;
-  vertical-align:middle;
-}
-
-.second-time .company-logo{
-  width:24px;
-  height:16px;
-}
-
-.status{
-  margin-top:10px;
   color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
+  font-size:9px;
+  line-height:1.2;
+  white-space:nowrap;
 }
 
-.status.urgent{
-  color:var(--warning);
-}
-
-/* ===== 訊息及頁尾 ===== */
+/* 提示 */
 .message{
-  padding:30px 16px;
+  padding:16px 10px;
   border:1px dashed var(--border);
-  border-radius:6px;
-  background:var(--panel);
+  border-radius:5px;
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
   text-align:center;
 }
 
 .bottombar{
+  max-width:1040px;
+  margin:auto;
+  padding:0 16px 14px;
   display:flex;
   justify-content:space-between;
   flex-wrap:wrap;
-  gap:10px;
-  max-width:1160px;
-  margin:0 auto;
-  padding:0 24px 24px;
+  gap:4px 12px;
   color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
+  font-size:10px;
+  line-height:1.5;
 }
 
-@keyframes spin{
-  to{transform:rotate(360deg);}
-}
+@keyframes spin{to{transform:rotate(360deg);}}
 
-/* ===== 手機版 ===== */
+/* 手機：路線左置，其餘資訊集中右邊 */
 @media(max-width:650px){
   .topbar{
+    padding:11px 10px 9px;
+    gap:8px;
     align-items:flex-start;
-    flex-wrap:wrap;
-    gap:16px;
-    padding:16px;
   }
 
-  .brand{
-    gap:11px;
-  }
+  .brand{gap:7px;}
+  .title{font-size:18px;}
+  .top-info{font-size:10px;}
+  .top-meta{column-gap:7px;}
 
-  .update-btn{
-    width:40px;
-    height:40px;
-  }
+  .panel{padding:0 10px 5px;}
+  .toolbar{padding:7px 0 9px;gap:6px;}
+  .group-order-label{font-size:10px;}
+  .group-order-button{padding:5px 8px;font-size:11px;}
+  .board-status{font-size:9px;max-width:110px;}
 
-  .title{
-    font-size:20px;
-  }
-
-  .subtitle{
-    font-size:11px;
-  }
-
-  .top-info{
-    flex:1 1 100%;
-    gap:5px;
-    text-align:left;
-  }
-
-  .panel{
-    padding:20px 14px;
-  }
-
-  .group-order{
-    align-items:flex-start;
-    gap:10px;
-    margin-bottom:24px;
-  }
-
-  .group-order-label{
-    width:100%;
-  }
+  .route-group{margin-bottom:13px;}
+  .section-title{font-size:12px;margin-bottom:6px;}
+  .section-note{font-size:9px;}
 
   .bus-card{
-    grid-template-columns:64px minmax(0,1fr);
+    grid-template-columns:53px minmax(0,1fr);
     grid-template-areas:
       "route main"
       "route eta";
-    gap:14px;
-    padding:15px 12px;
+    column-gap:9px;
+    row-gap:6px;
+    padding:9px;
   }
 
-  .route-box{
-    grid-area:route;
-    min-height:100%;
-    padding:10px 8px 10px 0;
-  }
-
-  .route-number{
-    font-size:27px;
-  }
-
-  .route-label{
-    font-size:9px;
-  }
-
-  .bus-main{
-    grid-area:main;
-  }
-
-  .destination{
-    margin-bottom:8px;
-    font-size:16px;
-  }
+  .route-box{padding-right:8px;}
+  .route-number{font-size:23px;}
+  .destination{font-size:13px;margin-bottom:4px;}
+  .stop-tab{font-size:10px;padding:4px 5px;}
+  .single-stop{font-size:10px;}
 
   .eta-box{
-    grid-area:eta;
-    padding-top:12px;
-    border-top:1px solid var(--border);
-    text-align:left;
-  }
-
-  .next-time,
-  .second-time{
+    flex-direction:row;
+    align-items:baseline;
     justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:4px 13px;
   }
 
-  .next-time{
-    font-size:28px;
+  .eta-row{
+    justify-content:flex-start;
+    column-gap:5px;
   }
 
-  .stop-tab{
-    padding:6px 8px;
+  .eta-label{font-size:9px;}
+  .arrival-time{font-size:14px;}
+  .eta-minutes{font-size:17px;}
+  .eta-unit{font-size:10px;}
+  .eta-reading{gap:5px;}
+
+  .eta-row.secondary .arrival-time,
+  .eta-row.secondary .eta-minutes{
     font-size:11px;
   }
 
-  .bottombar{
-    padding:0 14px 22px;
+  .bottombar{padding:0 10px 12px;font-size:9px;}
+}
+
+/* 極窄畫面：天氣另起一行 */
+@media(max-width:380px){
+  .topbar{flex-wrap:wrap;}
+  .top-info{
+    flex-basis:100%;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:2px 8px;
+    text-align:left;
   }
+  .top-meta{justify-content:flex-start;}
+  .group-order-label{display:none;}
+  .section-note{display:none;}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation:none !important;
-    transition:none !important;
-  }
+  *,*::before,*::after{animation:none!important;transition:none!important;}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
   <div class="brand">
     <button
@@ -599,107 +513,82 @@ button:focus-visible{
       id="updateBtn"
       type="button"
       onclick="manualUpdate()"
-      aria-label="更新返工巴士到站資訊"
-      title="更新返工巴士到站資訊"
+      aria-label="更新到站資訊"
+      title="更新到站資訊"
     >
-      <svg
-        class="update-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
+      <svg class="update-icon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
         <path d="M20 7v5h-5"/>
         <path d="M4 17v-5h5"/>
         <path d="M6.1 7a7 7 0 0 1 11.5-1L20 9"/>
         <path d="M4 15l2.4 3A7 7 0 0 0 17.9 17"/>
       </svg>
     </button>
-
-    <div class="brand-text">
-      <h1 class="title">返工巴士</h1>
-      <div class="subtitle">睇準班車，準時返工</div>
-    </div>
+    <h1 class="title">返工巴士</h1>
   </div>
 
   <div class="top-info">
-    <div class="date-update" id="dateText">--</div>
-    <div class="weather-line" id="weatherText">
-      通勤天氣：讀取中...
+    <div class="top-meta">
+      <span id="dateText">--</span>
+      <span>更新 <span id="lastUpdate">--</span></span>
     </div>
-    <div class="update-time">
-      到站資訊更新 <span id="lastUpdate">--</span>
-    </div>
+    <div class="weather-line" id="weatherText">天氣讀取中…</div>
   </div>
 </header>
 
 <main class="panel">
-  <div class="board-heading">
-    <span class="board-label">返工交通資訊板</span>
-    <span class="board-status" id="boardStatus">
-      <span class="status-dot"></span>
-      <span id="boardStatusText">準備更新</span>
-    </span>
-  </div>
-
-  <div class="group-order">
-    <span class="group-order-label">優先顯示返工路線</span>
-
-    <div
-      class="group-order-buttons"
-      role="group"
-      aria-label="選擇返工路線組別排列順序"
-    >
+  <div class="toolbar">
+    <div class="group-order" role="group" aria-label="優先顯示組別">
+      <span class="group-order-label">優先</span>
       <button
         type="button"
         class="group-order-button active"
         data-first-group="SO-UK"
         aria-pressed="true"
         onclick="setGroupOrder('SO-UK')"
-      >
-        九龍灣
-      </button>
-
+      >九龍灣</button>
       <button
         type="button"
         class="group-order-button"
         data-first-group="YI-FUNG"
         aria-pressed="false"
         onclick="setGroupOrder('YI-FUNG')"
-      >
-        葵盛
-      </button>
+      >葵盛</button>
+    </div>
+    <div class="board-status" id="boardStatus" role="status">
+      <span class="status-dot"></span>
+      <span id="boardStatusText">準備更新</span>
     </div>
   </div>
 
-  <!-- 只更改顯示名稱，內部組別 ID 及巴士資料暫時保留 -->
   <section class="route-group">
     <h2 class="section-title">
       <span class="section-code">01</span>
-      返工路線・九龍灣
+      九龍灣
+      <span class="section-note">到站時間 · 剩餘分鐘</span>
     </h2>
     <div class="bus-list" id="busList-SO-UK">
-      <div class="message">正在讀取九龍灣返工巴士資訊...</div>
+      <div class="message">讀取班次中…</div>
     </div>
   </section>
 
   <section class="route-group">
     <h2 class="section-title">
       <span class="section-code">02</span>
-      返工路線・葵盛
+      葵盛
+      <span class="section-note">到站時間 · 剩餘分鐘</span>
     </h2>
     <div class="bus-list" id="busList-YI-FUNG">
-      <div class="message">正在讀取葵盛返工巴士資訊...</div>
+      <div class="message">讀取班次中…</div>
     </div>
   </section>
 </main>
 
 <footer class="bottombar">
-  <span>返工班次每 5 秒嘗試更新・按左上角手動重新整理</span>
-  <span>到站時間僅供參考，返工請預留交通時間。</span>
+  <span>每 5 秒嘗試更新 · 左上角手動更新</span>
+  <span>預計到站時間僅供參考。</span>
 </footer>
 
 <script>
@@ -708,172 +597,92 @@ const WEATHER_PLACE = "香港天文台";
 const HKO_WEATHER_API =
   "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc";
 
-/*
-  今次只更新組別名稱：
-  SO-UK   → 九龍灣
-  YI-FUNG → 葵盛
-
-  內部 ID 保留不變。
-  以下巴士路線、目的地、站點及供應商資料全部沿用原有設定，
-  待之後再修改。
-*/
 const ROUTE_GROUPS = [
   {
     id:"SO-UK",
-    title:"返工路線・九龍灣",
+    title:"九龍灣",
     routes:[
       {
-        company:"kmb",
-        route:"40P",
-        dest:"觀塘碼頭",
-        stopNameText:"石籬邨石佳樓",
-        stopId:"54BA046B2D0297A0"
+        company:"kmb",route:"40P",dest:"觀塘碼頭",
+        stopNameText:"石籬邨石佳樓",stopId:"54BA046B2D0297A0"
       },
       {
-        company:"kmb",
-        route:"40P",
-        dest:"觀塘碼頭",
-        stopNameText:"石籬邨石俊樓",
-        stopId:"A7516C49B99EFD78"
+        company:"kmb",route:"40P",dest:"觀塘碼頭",
+        stopNameText:"石籬邨石俊樓",stopId:"A7516C49B99EFD78"
       },
       {
-        company:"kmb",
-        route:"40P",
-        dest:"觀塘碼頭",
-        stopNameText:"葵涌業成街",
-        stopId:"C3672D8D28801773"
+        company:"kmb",route:"40P",dest:"觀塘碼頭",
+        stopNameText:"葵涌業成街",stopId:"C3672D8D28801773"
       },
       {
-        company:"kmb",
-        route:"38",
-        dest:"平田",
-        stopNameText:"葵涌石英徑",
-        stopId:"E615D61C588B8F9D"
+        company:"kmb",route:"38",dest:"平田",
+        stopNameText:"葵涌石英徑",stopId:"E615D61C588B8F9D"
       },
       {
-        company:"kmb",
-        route:"38",
-        dest:"平田",
-        stopNameText:"葵涌業成街",
-        stopId:"C3672D8D28801773"
+        company:"kmb",route:"38",dest:"平田",
+        stopNameText:"葵涌業成街",stopId:"C3672D8D28801773"
       },
       {
-        company:"kmb",
-        route:"42C",
-        dest:"藍田站",
-        stopNameText:"葵涌石英徑",
-        stopId:"E615D61C588B8F9D"
+        company:"kmb",route:"42C",dest:"藍田站",
+        stopNameText:"葵涌石英徑",stopId:"E615D61C588B8F9D"
       },
       {
-        company:"kmb",
-        route:"42C",
-        dest:"藍田站",
-        stopNameText:"葵涌業成街",
-        stopId:"C3672D8D28801773"
+        company:"kmb",route:"42C",dest:"藍田站",
+        stopNameText:"葵涌業成街",stopId:"C3672D8D28801773"
       },
       {
-        company:"kmb",
-        route:"38P",
-        dest:"平田",
-        stopNameText:"葵涌石英徑",
-        stopId:"E615D61C588B8F9D"
+        company:"kmb",route:"38P",dest:"平田",
+        stopNameText:"葵涌石英徑",stopId:"E615D61C588B8F9D"
       },
       {
-        company:"kmb",
-        route:"38P",
-        dest:"平田",
-        stopNameText:"葵涌業成街",
-        stopId:"C3672D8D28801773"
+        company:"kmb",route:"38P",dest:"平田",
+        stopNameText:"葵涌業成街",stopId:"C3672D8D28801773"
       },
       {
-        company:"kmb",
-        route:"X42P",
-        dest:"藍田站",
-        stopNameText:"葵涌石英徑",
-        stopId:"E615D61C588B8F9D"
+        company:"kmb",route:"X42P",dest:"藍田站",
+        stopNameText:"葵涌石英徑",stopId:"E615D61C588B8F9D"
       },
       {
-        company:"kmb",
-        route:"X42P",
-        dest:"藍田站",
-        stopNameText:"葵涌業成街",
-        stopId:"C3672D8D28801773"
+        company:"kmb",route:"X42P",dest:"藍田站",
+        stopNameText:"葵涌業成街",stopId:"C3672D8D28801773"
       },
       {
-        company:"kmb",
-        route:"234C",
-        dest:"觀塘(翠屏北邨)總站",
-        stopNameText:"葵涌石英徑",
-        stopId:"E615D61C588B8F9D"
+        company:"kmb",route:"234C",dest:"觀塘(翠屏北邨)總站",
+        stopNameText:"葵涌石英徑",stopId:"E615D61C588B8F9D"
       }
-  /* {
-        company:"ctb",
-        route:"970",
-        dest:"長沙灣(蘇屋邨)",
-        stopNameText:"山東街 朗豪坊",
-        stopId:"001552"
-      },
-      {
-        company:"ctb",
-        route:"970",
-        dest:"長沙灣(蘇屋邨)",
-        stopNameText:"深水埗 楓樹街",
-        stopId:"001426"
-      } */
     ]
   },
   {
     id:"YI-FUNG",
-    title:"返工路線・葵盛",
+    title:"葵盛",
     routes:[
       {
-        company:"kmb",
-        route:"38",
-        dest:"平田",
-        stopNameText:"葵盛(東)",
-        stopId:"7CB0618D76B5F553"
+        company:"kmb",route:"38",dest:"平田",
+        stopNameText:"葵盛(東)",stopId:"7CB0618D76B5F553"
       },
       {
-        company:"kmb",
-        route:"31B",
-        dest:"石籬（大隴街）總站",
-        stopNameText:"貿易廣場",
-        stopId:"0BADB28A19C2E0BE"
+        company:"kmb",route:"31B",dest:"石籬（大隴街）總站",
+        stopNameText:"貿易廣場",stopId:"0BADB28A19C2E0BE"
       },
       {
-        company:"kmb",
-        route:"36B",
-        dest:"梨木樹",
-        stopNameText:"旺角奶路臣街",
-        stopId:"A6ACEA5D8F32521D"
+        company:"kmb",route:"36B",dest:"梨木樹",
+        stopNameText:"旺角奶路臣街",stopId:"A6ACEA5D8F32521D"
       },
       {
-        company:"kmb",
-        route:"36B",
-        dest:"梨木樹",
-        stopNameText:"基榮小學",
-        stopId:"77505F1651DFA82F"
+        company:"kmb",route:"36B",dest:"梨木樹",
+        stopNameText:"基榮小學",stopId:"77505F1651DFA82F"
       },
       {
-        company:"kmb",
-        route:"36B",
-        dest:"梨木樹",
-        stopNameText:"貿易廣場",
-        stopId:"0BADB28A19C2E0BE"
+        company:"kmb",route:"36B",dest:"梨木樹",
+        stopNameText:"貿易廣場",stopId:"0BADB28A19C2E0BE"
       },
       {
-        company:"kmb",
-        route:"35A",
-        dest:"葵涌(安蔭邨)",
-        stopNameText:"旺角奶路臣街",
-        stopId:"A6ACEA5D8F32521D"
+        company:"kmb",route:"35A",dest:"葵涌(安蔭邨)",
+        stopNameText:"旺角奶路臣街",stopId:"A6ACEA5D8F32521D"
       },
       {
-        company:"kmb",
-        route:"35A",
-        dest:"葵涌(安蔭邨)",
-        stopNameText:"貿易廣場",
-        stopId:"0BADB28A19C2E0BE"
+        company:"kmb",route:"35A",dest:"葵涌(安蔭邨)",
+        stopNameText:"貿易廣場",stopId:"0BADB28A19C2E0BE"
       }
     ]
   }
@@ -883,14 +692,18 @@ let etaData = {};
 let isUpdating = false;
 let isWeatherUpdating = false;
 let selectedStops = {};
+let hasCompletedUpdate = false;
+
+const timeFormatter = new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Hong_Kong",
+  hour:"2-digit",
+  minute:"2-digit",
+  hourCycle:"h23"
+});
 
 function escapeHtml(value){
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+  return String(value ?? "").replace(/[&<>"']/g,character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[character]);
 }
 
@@ -916,7 +729,6 @@ function getProvidersFromRoute(route){
         serviceType:provider.serviceType || SERVICE_TYPE
       }));
   }
-
   return [{
     company:route.company || "kmb",
     stopId:route.stopId || "",
@@ -926,10 +738,8 @@ function getProvidersFromRoute(route){
 
 function normalizeRoutes(routes){
   const map = new Map();
-
   routes.forEach(route => {
     const key = getRouteKey(route);
-
     if(!map.has(key)){
       map.set(key,{
         route:route.route,
@@ -937,14 +747,12 @@ function normalizeRoutes(routes){
         stops:[]
       });
     }
-
     map.get(key).stops.push({
       stopNameText:route.stopNameText,
       stopId:route.stopId || "",
       providers:getProvidersFromRoute(route)
     });
   });
-
   return Array.from(map.values());
 }
 
@@ -952,7 +760,6 @@ function updateTopInfo(){
   document.getElementById("dateText").textContent =
     new Intl.DateTimeFormat("zh-HK",{
       timeZone:"Asia/Hong_Kong",
-      year:"numeric",
       month:"2-digit",
       day:"2-digit",
       weekday:"short"
@@ -961,87 +768,41 @@ function updateTopInfo(){
 
 function formatShortTime(value){
   if(!value) return "";
-
   const date = new Date(value);
-  if(Number.isNaN(date.getTime())) return "";
-
-  return date.toLocaleTimeString("zh-HK",{
-    timeZone:"Asia/Hong_Kong",
-    hour:"2-digit",
-    minute:"2-digit",
-    hour12:false
-  });
+  return Number.isNaN(date.getTime()) ? "" : timeFormatter.format(date);
 }
 
 function getWeatherTextFromHkoIcon(code){
   const descriptions = {
-    50:"陽光充沛",
-    51:"間有陽光",
-    52:"短暫陽光",
-    53:"間有陽光及驟雨",
-    54:"短暫陽光及驟雨",
-    60:"多雲",
-    61:"密雲",
-    62:"微雨",
-    63:"有雨",
-    64:"大雨",
-    65:"雷暴",
-    70:"天晴",
-    71:"天晴",
-    72:"天晴",
-    73:"天晴",
-    74:"天晴",
-    75:"天晴",
-    76:"天晴",
-    77:"天晴",
-    80:"大風",
-    81:"乾燥",
-    82:"潮濕",
-    83:"霧",
-    84:"薄霧",
-    85:"炎熱",
-    90:"熱帶氣旋",
-    91:"熱帶氣旋",
-    92:"熱帶氣旋",
-    93:"熱帶氣旋"
+    50:"陽光充沛",51:"間有陽光",52:"短暫陽光",
+    53:"間有陽光及驟雨",54:"短暫陽光及驟雨",
+    60:"多雲",61:"密雲",62:"微雨",63:"有雨",64:"大雨",65:"雷暴",
+    70:"天晴",71:"天晴",72:"天晴",73:"天晴",
+    74:"天晴",75:"天晴",76:"天晴",77:"天晴",
+    80:"大風",81:"乾燥",82:"潮濕",83:"霧",84:"薄霧",
+    85:"炎熱",90:"熱帶氣旋",91:"熱帶氣旋",
+    92:"熱帶氣旋",93:"熱帶氣旋"
   };
-
   return descriptions[code] || "天氣資訊";
-}
-
-function getWeatherDescription(data){
-  if(Array.isArray(data.icon) && data.icon.length){
-    return getWeatherTextFromHkoIcon(Number(data.icon[0]));
-  }
-
-  return "天氣資訊";
 }
 
 function getSelectedTemperature(data){
   const temperatures = Array.isArray(data?.temperature?.data)
-    ? data.temperature.data
-    : [];
-
+    ? data.temperature.data : [];
   return temperatures.find(item => item.place === WEATHER_PLACE)
     || temperatures.find(item => item.place === "香港天文台")
-    || temperatures[0]
-    || null;
+    || temperatures[0] || null;
 }
 
 async function fetchJson(url){
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(),12000);
-
   try{
     const response = await fetch(url,{
       cache:"no-store",
       signal:controller.signal
     });
-
-    if(!response.ok){
-      throw new Error(`HTTP ${response.status}`);
-    }
-
+    if(!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   }finally{
     clearTimeout(timeout);
@@ -1051,31 +812,21 @@ async function fetchJson(url){
 async function fetchWeather(){
   if(isWeatherUpdating) return;
   isWeatherUpdating = true;
-
-  const weatherElement = document.getElementById("weatherText");
-
+  const element = document.getElementById("weatherText");
   try{
     const data = await fetchJson(HKO_WEATHER_API);
     const temperature = getSelectedTemperature(data);
-    const value = temperature?.value ?? "--";
     const humidity = data?.humidity?.data?.[0]?.value;
-    const description = getWeatherDescription(data);
-    const updateTime = formatShortTime(data.updateTime);
-
-    let text = `通勤天氣：${description} / ${value}°C`;
-
-    if(humidity !== undefined){
-      text += ` / 濕度 ${humidity}%`;
-    }
-
-    if(updateTime){
-      text += ` / ${updateTime}`;
-    }
-
-    weatherElement.textContent = text;
+    const description = getWeatherTextFromHkoIcon(
+      Number(data?.icon?.[0])
+    );
+    element.textContent =
+      `${description} · ${temperature?.value ?? "--"}°C`
+      + (humidity !== undefined ? ` · 濕度 ${humidity}%` : "");
+    element.title = `天文台更新：${formatShortTime(data.updateTime) || "--"}`;
   }catch(error){
     console.error("Weather error:",error);
-    weatherElement.textContent = "通勤天氣：暫時未能更新";
+    element.textContent = "天氣暫未能更新";
   }finally{
     isWeatherUpdating = false;
   }
@@ -1083,68 +834,47 @@ async function fetchWeather(){
 
 function getMinutes(time){
   if(!time) return "--";
-
   const timestamp = new Date(time).getTime();
   if(Number.isNaN(timestamp)) return "--";
-
   return Math.max(0,Math.floor((timestamp - Date.now()) / 60000));
 }
 
-function getEtaText(minutes){
-  if(minutes === "--") return "--";
-  if(minutes === 0) return "即將到站";
-
-  return `${String(minutes).padStart(2,"0")} 分鐘`;
-}
-
-function getWorkStatus(minutes){
-  if(minutes === "--"){
-    return "暫未有班次，返工前請再查閱";
+function getEtaReadingHtml(eta){
+  if(!eta) return '<span class="no-eta">--</span>';
+  const arrivalTime = formatShortTime(eta.eta);
+  const minutes = getMinutes(eta.eta);
+  if(!arrivalTime || minutes === "--"){
+    return '<span class="no-eta">--</span>';
   }
-
-  if(minutes === 0){
-    return "返工班車即將到站，請準備上車";
-  }
-
-  if(minutes <= 3){
-    return "返工班車快到，請留意站頭";
-  }
-
-  if(minutes <= 8){
-    return "準備出門，預留步行到站時間";
-  }
-
-  return "距離班車尚有時間，先準備返工用品";
-}
-
-function companyLogo(company){
-  if(company === "kmb") return "icon/kmb_logo.png";
-  if(company === "ctb") return "icon/citybus_logo.png";
-
-  return "";
+  return `
+    <span class="eta-reading">
+      <time class="arrival-time"
+        datetime="${escapeHtml(eta.eta)}"
+        title="預計到站時間（香港時間）"
+        aria-label="預計 ${escapeHtml(arrivalTime)} 到站"
+      >${escapeHtml(arrivalTime)}</time>
+      <span class="eta-separator" aria-hidden="true">·</span>
+      <span class="eta-minutes">
+        ${minutes === 0
+          ? '即將到站'
+          : `${minutes}<span class="eta-unit">分</span>`}
+      </span>
+    </span>
+  `;
 }
 
 function companyAlt(company){
   if(company === "kmb") return "九巴";
   if(company === "ctb") return "城巴";
-
-  return company || "巴士公司";
+  return company || "巴士";
 }
 
-function getCompanyHtml(eta){
-  if(!eta) return "";
-
-  const source = companyLogo(eta.company);
-  if(!source) return "";
-
-  return `
-    <img
-      class="company-logo"
-      src="${escapeHtml(source)}"
-      alt="${escapeHtml(companyAlt(eta.company))}"
-      onerror="this.style.display='none'"
-    >
-  `;
+/* 單一營辦商不重複顯示，聯營才顯示公司標籤 */
+function getCompanyHtml(eta,stop){
+  if(!eta || stop.providers.length <= 1) return "";
+  return `<span class="company-tag">${
+    escapeHtml(companyAlt(eta.company))
+  }</span>`;
 }
 
 function selectStop(selectionKey,index){
@@ -1154,13 +884,9 @@ function selectStop(selectionKey,index){
 
 function renderGroup(group){
   const list = document.getElementById(`busList-${group.id}`);
-
-  /* 保留焦點及站點橫向捲動位置 */
   const focused = document.activeElement;
   const focusKey = list.contains(focused)
-    ? focused.dataset.focusKey
-    : null;
-
+    ? focused.dataset.focusKey : null;
   const scrollPositions = new Map();
 
   list.querySelectorAll(".stop-tabs").forEach(tabs => {
@@ -1168,41 +894,28 @@ function renderGroup(group){
   });
 
   list.innerHTML = "";
-
   const routes = normalizeRoutes(group.routes);
 
-  if(routes.length === 0){
-    list.innerHTML =
-      '<div class="message">此組暫未設定返工路線</div>';
+  if(!routes.length){
+    list.innerHTML = '<div class="message">暫未設定路線</div>';
     return;
   }
 
   routes.forEach(route => {
     const selectionKey = getSelectionKey(group.id,route);
-
-    if(selectedStops[selectionKey] === undefined){
-      selectedStops[selectionKey] = 0;
-    }
-
-    let selectedIndex = selectedStops[selectionKey];
+    let selectedIndex = selectedStops[selectionKey] ?? 0;
 
     if(selectedIndex < 0 || selectedIndex >= route.stops.length){
       selectedIndex = 0;
-      selectedStops[selectionKey] = 0;
     }
+    selectedStops[selectionKey] = selectedIndex;
 
     const stop = route.stops[selectedIndex];
     const etas = etaData[getEtaKey(route,stop)] || [];
     const firstEta = etas[0] || null;
     const secondEta = etas[1] || null;
     const firstMinutes = firstEta ? getMinutes(firstEta.eta) : "--";
-    const secondMinutes = secondEta ? getMinutes(secondEta.eta) : "--";
-
     const urgent = firstMinutes !== "--" && firstMinutes <= 3;
-    const urgentClass = urgent ? "urgent" : "";
-    const routeClass = firstMinutes === 0
-      ? "route-box urgent-box"
-      : "route-box";
 
     const card = document.createElement("article");
     card.className = "bus-card";
@@ -1212,8 +925,7 @@ function renderGroup(group){
     );
 
     card.innerHTML = `
-      <div class="${routeClass}">
-        <span class="route-label">路線</span>
+      <div class="route-box${firstMinutes === 0 ? " urgent-box" : ""}">
         <span class="route-number">${escapeHtml(route.route)}</span>
       </div>
 
@@ -1221,64 +933,60 @@ function renderGroup(group){
         <div class="destination">
           <span class="destination-prefix">往</span>${escapeHtml(route.dest)}
         </div>
-
-        <div class="stop-caption">返工上車站</div>
-        <div
-          class="stop-tabs"
-          role="group"
-          aria-label="選擇返工上車站"
-        ></div>
+        ${route.stops.length > 1
+          ? `<div class="stop-tabs" role="group"
+               aria-label="選擇上車站"></div>`
+          : `<div class="single-stop" title="上車站">
+               ${escapeHtml(stop.stopNameText)}
+             </div>`}
       </div>
 
       <div class="eta-box">
-        <div class="eta-label">最近班次</div>
-
-        <div class="next-time ${urgentClass}">
-          ${getCompanyHtml(firstEta)}
-          <span>${getEtaText(firstMinutes)}</span>
-        </div>
-
-        <div class="second-time">
-          <span>後續班次</span>
-          ${getCompanyHtml(secondEta)}
-          <span>${getEtaText(secondMinutes)}</span>
-        </div>
-
-        <div class="status ${urgentClass}">
-          ${getWorkStatus(firstMinutes)}
-        </div>
+        ${firstEta ? `
+          <div class="eta-row${urgent ? " urgent" : ""}">
+            <span class="eta-label">最近</span>
+            ${getCompanyHtml(firstEta,stop)}
+            ${getEtaReadingHtml(firstEta)}
+          </div>
+          <div class="eta-row secondary">
+            <span class="eta-label">下班</span>
+            ${getCompanyHtml(secondEta,stop)}
+            ${getEtaReadingHtml(secondEta)}
+          </div>
+        ` : `
+          <div class="no-eta">
+            ${hasCompletedUpdate ? "暫無到站預報" : "讀取中…"}
+          </div>
+        `}
       </div>
     `;
 
     const tabs = card.querySelector(".stop-tabs");
-    tabs.dataset.selectionKey = selectionKey;
-
-    route.stops.forEach((routeStop,index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className =
-        `stop-tab${index === selectedIndex ? " active" : ""}`;
-      button.textContent = routeStop.stopNameText;
-      button.setAttribute(
-        "aria-pressed",
-        String(index === selectedIndex)
-      );
-      button.dataset.focusKey = `${selectionKey}_${index}`;
-      button.addEventListener("click",() => {
-        selectStop(selectionKey,index);
+    if(tabs){
+      tabs.dataset.selectionKey = selectionKey;
+      route.stops.forEach((routeStop,index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className =
+          `stop-tab${index === selectedIndex ? " active" : ""}`;
+        button.textContent = routeStop.stopNameText;
+        button.setAttribute("aria-pressed",String(index === selectedIndex));
+        button.dataset.focusKey = `${selectionKey}_${index}`;
+        button.addEventListener("click",() => {
+          selectStop(selectionKey,index);
+        });
+        tabs.appendChild(button);
       });
-      tabs.appendChild(button);
-    });
+    }
 
     list.appendChild(card);
-    tabs.scrollLeft = scrollPositions.get(selectionKey) || 0;
+    if(tabs) tabs.scrollLeft = scrollPositions.get(selectionKey) || 0;
   });
 
   if(focusKey){
     const matchingButton = Array.from(
       list.querySelectorAll(".stop-tab")
     ).find(button => button.dataset.focusKey === focusKey);
-
     matchingButton?.focus({preventScroll:true});
   }
 }
@@ -1291,11 +999,9 @@ function getEtaUrl(provider,route){
   if(provider.company === "kmb"){
     return `https://data.etabus.gov.hk/v1/transport/kmb/eta/${provider.stopId}/${route}/${provider.serviceType || SERVICE_TYPE}`;
   }
-
   if(provider.company === "ctb"){
     return `https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${provider.stopId}/${route}`;
   }
-
   return "";
 }
 
@@ -1309,50 +1015,35 @@ function normalizeDestText(text){
 function isSameDestination(apiDest,targetDest){
   const first = normalizeDestText(apiDest);
   const second = normalizeDestText(targetDest);
-
   if(!first || !second) return false;
   if(first.includes(second) || second.includes(first)) return true;
-
   if(second.includes("蘇屋") && first.includes("蘇屋")) return true;
   if(second.includes("長沙灣") && first.includes("長沙灣")) return true;
-
   return false;
 }
 
 async function fetchEtaFromProvider(route,dest,provider){
   const url = provider.stopId ? getEtaUrl(provider,route) : "";
-
-  if(!url){
-    return {etas:[],success:false};
-  }
+  if(!url) return {etas:[],success:false};
 
   try{
     const data = await fetchJson(url);
-
     if(!Array.isArray(data.data)){
       throw new Error("Invalid ETA response");
     }
-
     const now = Date.now();
-
-    const etas = data.data
-      .filter(item => {
-        if(!item?.eta || !isSameDestination(item.dest_tc,dest)){
-          return false;
-        }
-
-        const time = new Date(item.eta).getTime();
-
-        /* 容許一分鐘內的過期預報顯示「即將到站」 */
-        return Number.isFinite(time) && time >= now - 60000;
-      })
-      .map(item => ({
-        eta:item.eta,
-        company:provider.company,
-        dest_tc:item.dest_tc || "",
-        route:item.route || route
-      }));
-
+    const etas = data.data.filter(item => {
+      if(!item?.eta || !isSameDestination(item.dest_tc,dest)){
+        return false;
+      }
+      const time = new Date(item.eta).getTime();
+      return Number.isFinite(time) && time >= now - 60000;
+    }).map(item => ({
+      eta:item.eta,
+      company:provider.company,
+      dest_tc:item.dest_tc || "",
+      route:item.route || route
+    }));
     return {etas,success:true};
   }catch(error){
     console.error("ETA error:",route,provider.company,error);
@@ -1373,19 +1064,16 @@ async function fetchETA(){
   button.disabled = true;
   button.classList.add("loading");
   button.setAttribute("aria-busy","true");
-  setBoardStatus("更新返工班次中","var(--muted)");
+  setBoardStatus("更新中","var(--muted)");
 
   try{
     let successfulProviders = 0;
     let totalProviders = 0;
-
-    /* 分批並行讀取 */
     const routes = ROUTE_GROUPS.flatMap(group => group.routes);
     const batchSize = 4;
 
-    for(let index = 0; index < routes.length; index += batchSize){
+    for(let index = 0;index < routes.length;index += batchSize){
       const batch = routes.slice(index,index + batchSize);
-
       await Promise.all(batch.map(async route => {
         const providers = getProvidersFromRoute(route);
         const results = await Promise.all(
@@ -1395,14 +1083,10 @@ async function fetchETA(){
         );
 
         totalProviders += results.length;
-        successfulProviders += results.filter(
-          result => result.success
-        ).length;
+        successfulProviders += results.filter(result => result.success).length;
 
         const allEtas = results.flatMap(result => result.etas);
-        allEtas.sort((first,second) =>
-          new Date(first.eta) - new Date(second.eta)
-        );
+        allEtas.sort((a,b) => new Date(a.eta) - new Date(b.eta));
 
         const uniqueEtas = allEtas.filter((eta,etaIndex,array) =>
           array.findIndex(item =>
@@ -1414,32 +1098,31 @@ async function fetchETA(){
       }));
     }
 
+    hasCompletedUpdate = true;
+
     if(successfulProviders > 0){
       document.getElementById("lastUpdate").textContent =
-        new Date().toLocaleTimeString("zh-HK",{
+        new Intl.DateTimeFormat("en-GB",{
           timeZone:"Asia/Hong_Kong",
           hour:"2-digit",
           minute:"2-digit",
           second:"2-digit",
-          hour12:false
-        });
+          hourCycle:"h23"
+        }).format(new Date());
 
       if(successfulProviders === totalProviders){
-        setBoardStatus("返工班次已更新","var(--accent)");
+        setBoardStatus("已更新","var(--accent)");
       }else{
-        setBoardStatus("部分班次暫未能更新","var(--warning)");
+        setBoardStatus("部分未能更新","var(--warning)");
       }
     }else{
-      setBoardStatus(
-        "未能取得班次，請稍後重試",
-        "var(--danger)"
-      );
+      setBoardStatus("連線失敗，請重試","var(--danger)");
     }
 
     render();
   }catch(error){
     console.error("Update error:",error);
-    setBoardStatus("更新失敗，請手動重試","var(--danger)");
+    setBoardStatus("更新失敗","var(--danger)");
   }finally{
     button.disabled = false;
     button.classList.remove("loading");
@@ -1449,35 +1132,22 @@ async function fetchETA(){
 }
 
 async function manualUpdate(){
-  await Promise.all([
-    fetchETA(),
-    fetchWeather()
-  ]);
+  await Promise.all([fetchETA(),fetchWeather()]);
 }
 
 function setGroupOrder(firstGroupId){
-  if(firstGroupId !== "SO-UK" && firstGroupId !== "YI-FUNG"){
+  if(!["SO-UK","YI-FUNG"].includes(firstGroupId)) return;
+  const secondGroupId = firstGroupId === "SO-UK" ? "YI-FUNG" : "SO-UK";
+
+  const first = document.getElementById(`busList-${firstGroupId}`)
+    ?.closest(".route-group");
+  const second = document.getElementById(`busList-${secondGroupId}`)
+    ?.closest(".route-group");
+
+  if(!first || !second || first.parentElement !== second.parentElement){
     return;
   }
-
-  const secondGroupId = firstGroupId === "SO-UK"
-    ? "YI-FUNG"
-    : "SO-UK";
-
-  const firstGroup = document
-    .getElementById(`busList-${firstGroupId}`)
-    ?.closest(".route-group");
-
-  const secondGroup = document
-    .getElementById(`busList-${secondGroupId}`)
-    ?.closest(".route-group");
-
-  if(!firstGroup || !secondGroup) return;
-
-  const parent = firstGroup.parentElement;
-  if(parent !== secondGroup.parentElement) return;
-
-  parent.insertBefore(firstGroup,secondGroup);
+  first.parentElement.insertBefore(first,second);
 
   document.querySelectorAll(".group-order-button").forEach(button => {
     const active = button.dataset.firstGroup === firstGroupId;
@@ -1486,16 +1156,13 @@ function setGroupOrder(firstGroupId){
   });
 }
 
-/* 初次載入 */
 updateTopInfo();
 render();
 manualUpdate();
 
-/* 自動更新 */
 setInterval(updateTopInfo,1000);
 setInterval(fetchETA,5000);
 setInterval(fetchWeather,5 * 60 * 1000);
 </script>
-
 </body>
 </html>

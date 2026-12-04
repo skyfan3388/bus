@@ -21,6 +21,7 @@
 }
 
 *{box-sizing:border-box;}
+[hidden]{display:none!important;}
 
 html,body{
   margin:0;
@@ -37,7 +38,6 @@ button:focus-visible{
   outline-offset:2px;
 }
 
-/* 頂部：日期、天氣及更新時間集中顯示 */
 .topbar{
   max-width:1040px;
   margin:auto;
@@ -103,7 +103,6 @@ button:focus-visible{
 #lastUpdate{color:var(--accent);}
 .weather-line{overflow-wrap:anywhere;}
 
-/* 工具列 */
 .panel{
   max-width:1040px;
   margin:auto;
@@ -113,7 +112,7 @@ button:focus-visible{
 .toolbar{
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-end;
   gap:10px;
   padding:9px 0 11px;
   border-top:1px solid var(--border);
@@ -167,7 +166,6 @@ button:focus-visible{
   flex-shrink:0;
 }
 
-/* 組別 */
 .route-group{margin-bottom:16px;}
 
 .section-title{
@@ -199,7 +197,6 @@ button:focus-visible{
   gap:5px;
 }
 
-/* 緊湊卡片 */
 .bus-card{
   display:grid;
   grid-template-columns:64px minmax(0,1fr) 218px;
@@ -252,7 +249,6 @@ button:focus-visible{
   font-weight:400;
 }
 
-/* 站點選項，仍支援橫向捲動 */
 .stop-tabs{
   display:flex;
   align-items:center;
@@ -292,7 +288,6 @@ button:focus-visible{
   color:var(--accent);
 }
 
-/* 只有一個站點時，改成純文字減少視覺負擔 */
 .single-stop{
   color:var(--muted);
   font-size:11px;
@@ -300,7 +295,6 @@ button:focus-visible{
   overflow-wrap:anywhere;
 }
 
-/* 到站資訊 */
 .eta-box{
   grid-area:eta;
   min-width:0;
@@ -380,7 +374,6 @@ button:focus-visible{
   font-size:12px;
 }
 
-/* 文字公司縮寫取代圖片，節省位置及免依賴圖檔 */
 .company-tag{
   align-self:center;
   padding:1px 3px;
@@ -392,7 +385,6 @@ button:focus-visible{
   white-space:nowrap;
 }
 
-/* 提示 */
 .message{
   padding:16px 10px;
   border:1px dashed var(--border);
@@ -417,7 +409,6 @@ button:focus-visible{
 
 @keyframes spin{to{transform:rotate(360deg);}}
 
-/* 手機：路線左置，其餘資訊集中右邊 */
 @media(max-width:650px){
   .topbar{
     padding:11px 10px 9px;
@@ -483,7 +474,6 @@ button:focus-visible{
   .bottombar{padding:0 10px 12px;font-size:9px;}
 }
 
-/* 極窄畫面：天氣另起一行 */
 @media(max-width:380px){
   .topbar{flex-wrap:wrap;}
   .top-info{
@@ -500,7 +490,10 @@ button:focus-visible{
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;}
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -517,14 +510,14 @@ button:focus-visible{
       title="更新到站資訊"
     >
       <img
-    class="update-icon"
-    src="./icon/icon.png"
-    alt=""
-    aria-hidden="true"
-    width="24"
-    height="24"
-    style="object-fit: contain;"
-  >
+        class="update-icon"
+        src="./icon/icon.png"
+        alt=""
+        aria-hidden="true"
+        width="24"
+        height="24"
+        style="object-fit:contain;"
+      >
     </button>
     <h1 class="title">返工巴士</h1>
   </div>
@@ -540,7 +533,13 @@ button:focus-visible{
 
 <main class="panel">
   <div class="toolbar">
-    <div class="group-order" role="group" aria-label="優先顯示組別">
+    <!-- 隱藏優先切換功能 -->
+    <div
+      class="group-order"
+      role="group"
+      aria-label="優先顯示組別"
+      hidden
+    >
       <span class="group-order-label">優先</span>
       <button
         type="button"
@@ -557,13 +556,15 @@ button:focus-visible{
         onclick="setGroupOrder('YI-FUNG')"
       >葵盛</button>
     </div>
+
     <div class="board-status" id="boardStatus" role="status">
       <span class="status-dot"></span>
       <span id="boardStatusText">準備更新</span>
     </div>
   </div>
 
- /* <section class="route-group">
+  /*
+  <section class="route-group">
     <h2 class="section-title">
       <span class="section-code">01</span>
       九龍灣
@@ -572,9 +573,11 @@ button:focus-visible{
     <div class="bus-list" id="busList-SO-UK">
       <div class="message">讀取班次中…</div>
     </div>
- </section > */
+  </section>
+  */
 
-  <section class="route-group">
+  <!-- 隱藏整個 02 葵盛組別 -->
+  <section class="route-group" hidden>
     <h2 class="section-title">
       <span class="section-code">02</span>
       葵盛
@@ -651,7 +654,7 @@ const ROUTE_GROUPS = [
         stopNameText:"葵涌石英徑",stopId:"E615D61C588B8F9D"
       }
     ]
- },
+  },
   {
     id:"YI-FUNG",
     title:"葵盛",
@@ -687,7 +690,6 @@ const ROUTE_GROUPS = [
     ]
   }
 ];
- 
 
 let etaData = {};
 let isUpdating = false;
@@ -730,6 +732,7 @@ function getProvidersFromRoute(route){
         serviceType:provider.serviceType || SERVICE_TYPE
       }));
   }
+
   return [{
     company:route.company || "kmb",
     stopId:route.stopId || "",
@@ -739,8 +742,10 @@ function getProvidersFromRoute(route){
 
 function normalizeRoutes(routes){
   const map = new Map();
+
   routes.forEach(route => {
     const key = getRouteKey(route);
+
     if(!map.has(key)){
       map.set(key,{
         route:route.route,
@@ -748,12 +753,14 @@ function normalizeRoutes(routes){
         stops:[]
       });
     }
+
     map.get(key).stops.push({
       stopNameText:route.stopNameText,
       stopId:route.stopId || "",
       providers:getProvidersFromRoute(route)
     });
   });
+
   return Array.from(map.values());
 }
 
@@ -790,6 +797,7 @@ function getWeatherTextFromHkoIcon(code){
 function getSelectedTemperature(data){
   const temperatures = Array.isArray(data?.temperature?.data)
     ? data.temperature.data : [];
+
   return temperatures.find(item => item.place === WEATHER_PLACE)
     || temperatures.find(item => item.place === "香港天文台")
     || temperatures[0] || null;
@@ -798,11 +806,13 @@ function getSelectedTemperature(data){
 async function fetchJson(url){
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(),12000);
+
   try{
     const response = await fetch(url,{
       cache:"no-store",
       signal:controller.signal
     });
+
     if(!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   }finally{
@@ -813,7 +823,9 @@ async function fetchJson(url){
 async function fetchWeather(){
   if(isWeatherUpdating) return;
   isWeatherUpdating = true;
+
   const element = document.getElementById("weatherText");
+
   try{
     const data = await fetchJson(HKO_WEATHER_API);
     const temperature = getSelectedTemperature(data);
@@ -821,10 +833,13 @@ async function fetchWeather(){
     const description = getWeatherTextFromHkoIcon(
       Number(data?.icon?.[0])
     );
+
     element.textContent =
       `${description} · ${temperature?.value ?? "--"}°C`
       + (humidity !== undefined ? ` · 濕度 ${humidity}%` : "");
-    element.title = `天文台更新：${formatShortTime(data.updateTime) || "--"}`;
+
+    element.title =
+      `天文台更新：${formatShortTime(data.updateTime) || "--"}`;
   }catch(error){
     console.error("Weather error:",error);
     element.textContent = "天氣暫未能更新";
@@ -842,14 +857,18 @@ function getMinutes(time){
 
 function getEtaReadingHtml(eta){
   if(!eta) return '<span class="no-eta">--</span>';
+
   const arrivalTime = formatShortTime(eta.eta);
   const minutes = getMinutes(eta.eta);
+
   if(!arrivalTime || minutes === "--"){
     return '<span class="no-eta">--</span>';
   }
+
   return `
     <span class="eta-reading">
-      <time class="arrival-time"
+      <time
+        class="arrival-time"
         datetime="${escapeHtml(eta.eta)}"
         title="預計到站時間（香港時間）"
         aria-label="預計 ${escapeHtml(arrivalTime)} 到站"
@@ -870,9 +889,9 @@ function companyAlt(company){
   return company || "巴士";
 }
 
-/* 單一營辦商不重複顯示，聯營才顯示公司標籤 */
 function getCompanyHtml(eta,stop){
   if(!eta || stop.providers.length <= 1) return "";
+
   return `<span class="company-tag">${
     escapeHtml(companyAlt(eta.company))
   }</span>`;
@@ -909,6 +928,7 @@ function renderGroup(group){
     if(selectedIndex < 0 || selectedIndex >= route.stops.length){
       selectedIndex = 0;
     }
+
     selectedStops[selectionKey] = selectedIndex;
 
     const stop = route.stops[selectedIndex];
@@ -963,8 +983,10 @@ function renderGroup(group){
     `;
 
     const tabs = card.querySelector(".stop-tabs");
+
     if(tabs){
       tabs.dataset.selectionKey = selectionKey;
+
       route.stops.forEach((routeStop,index) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -981,13 +1003,17 @@ function renderGroup(group){
     }
 
     list.appendChild(card);
-    if(tabs) tabs.scrollLeft = scrollPositions.get(selectionKey) || 0;
+
+    if(tabs){
+      tabs.scrollLeft = scrollPositions.get(selectionKey) || 0;
+    }
   });
 
   if(focusKey){
     const matchingButton = Array.from(
       list.querySelectorAll(".stop-tab")
     ).find(button => button.dataset.focusKey === focusKey);
+
     matchingButton?.focus({preventScroll:true});
   }
 }
@@ -1000,9 +1026,11 @@ function getEtaUrl(provider,route){
   if(provider.company === "kmb"){
     return `https://data.etabus.gov.hk/v1/transport/kmb/eta/${provider.stopId}/${route}/${provider.serviceType || SERVICE_TYPE}`;
   }
+
   if(provider.company === "ctb"){
     return `https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${provider.stopId}/${route}`;
   }
+
   return "";
 }
 
@@ -1016,10 +1044,12 @@ function normalizeDestText(text){
 function isSameDestination(apiDest,targetDest){
   const first = normalizeDestText(apiDest);
   const second = normalizeDestText(targetDest);
+
   if(!first || !second) return false;
   if(first.includes(second) || second.includes(first)) return true;
   if(second.includes("蘇屋") && first.includes("蘇屋")) return true;
   if(second.includes("長沙灣") && first.includes("長沙灣")) return true;
+
   return false;
 }
 
@@ -1029,14 +1059,18 @@ async function fetchEtaFromProvider(route,dest,provider){
 
   try{
     const data = await fetchJson(url);
+
     if(!Array.isArray(data.data)){
       throw new Error("Invalid ETA response");
     }
+
     const now = Date.now();
+
     const etas = data.data.filter(item => {
       if(!item?.eta || !isSameDestination(item.dest_tc,dest)){
         return false;
       }
+
       const time = new Date(item.eta).getTime();
       return Number.isFinite(time) && time >= now - 60000;
     }).map(item => ({
@@ -1045,6 +1079,7 @@ async function fetchEtaFromProvider(route,dest,provider){
       dest_tc:item.dest_tc || "",
       route:item.route || route
     }));
+
     return {etas,success:true};
   }catch(error){
     console.error("ETA error:",route,provider.company,error);
@@ -1075,8 +1110,10 @@ async function fetchETA(){
 
     for(let index = 0;index < routes.length;index += batchSize){
       const batch = routes.slice(index,index + batchSize);
+
       await Promise.all(batch.map(async route => {
         const providers = getProvidersFromRoute(route);
+
         const results = await Promise.all(
           providers.map(provider =>
             fetchEtaFromProvider(route.route,route.dest,provider)
@@ -1084,7 +1121,9 @@ async function fetchETA(){
         );
 
         totalProviders += results.length;
-        successfulProviders += results.filter(result => result.success).length;
+        successfulProviders += results.filter(
+          result => result.success
+        ).length;
 
         const allEtas = results.flatMap(result => result.etas);
         allEtas.sort((a,b) => new Date(a.eta) - new Date(b.eta));
@@ -1138,7 +1177,9 @@ async function manualUpdate(){
 
 function setGroupOrder(firstGroupId){
   if(!["SO-UK","YI-FUNG"].includes(firstGroupId)) return;
-  const secondGroupId = firstGroupId === "SO-UK" ? "YI-FUNG" : "SO-UK";
+
+  const secondGroupId =
+    firstGroupId === "SO-UK" ? "YI-FUNG" : "SO-UK";
 
   const first = document.getElementById(`busList-${firstGroupId}`)
     ?.closest(".route-group");
@@ -1148,6 +1189,7 @@ function setGroupOrder(firstGroupId){
   if(!first || !second || first.parentElement !== second.parentElement){
     return;
   }
+
   first.parentElement.insertBefore(first,second);
 
   document.querySelectorAll(".group-order-button").forEach(button => {
@@ -1167,5 +1209,3 @@ setInterval(fetchWeather,5 * 60 * 1000);
 </script>
 </body>
 </html>
-
-隱藏 優先功能, 02 葵盛
